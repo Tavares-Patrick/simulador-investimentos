@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Investment Simulator
 
-## Getting Started
+A front-end application for exploring hypothetical investment growth over time. Built with Next.js, React and TypeScript, the project combines interactive forms, a separate calculation module and data visualization to turn user-defined scenarios into month-by-month estimates.
 
-First, run the development server:
+## Features
+
+- Configurable initial amount, monthly contributions and duration.
+- CDI- and SELIC-based rate scenarios using fixed reference values.
+- Optional, manually configured income-tax estimate.
+- Monthly projections of contributions and estimated balances.
+- Interactive area chart comparing invested capital with accumulated value.
+- Results summary with Brazilian real (BRL) currency formatting.
+- PNG export of the simulation summary for sharing.
+
+The application interface is currently in Brazilian Portuguese.
+
+## Tech stack
+
+| Technology | Purpose |
+| --- | --- |
+| Next.js 15 | Application framework and routing |
+| React 19 | Interactive UI and state management |
+| TypeScript | Typed data models and components |
+| Material UI | Form inputs, buttons and UI components |
+| Recharts | Investment growth visualization |
+| CSS Modules | Component-level styling |
+| html-to-image | PNG export |
+| ESLint | Static code analysis |
+
+## Getting started
+
+Install a compatible Node.js version and npm, then run:
 
 ```bash
+git clone https://github.com/Tavares-Patrick/simulador-investimentos.git
+cd simulador-investimentos
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser. Navigate to the simulation screen, enter your assumptions and submit the form to view the results.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Available scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm run start` | Run the production build |
+| `npm run lint` | Run ESLint |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+src/
+├── app/
+│   ├── page.tsx
+│   └── investimentos/
+│       └── page.tsx
+├── components/
+│   ├── Form/
+│   ├── ResultCard/
+│   └── Chart/
+└── utils/
+    └── investment.ts
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The simulation logic is separated from the presentation layer. The form collects the input, the calculation utility produces monthly results, and dedicated components render the summary and chart.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Current limitations and future improvements
 
-## Deploy on Vercel
+- The CDI and SELIC reference rates are hardcoded rather than retrieved from a live data provider.
+- The tax model is simplified; product-specific tax treatment is not implemented.
+- Fixed-rate support exists in the calculation utility but is not exposed by the current index selector.
+- Improve input validation, review the tax calculation, and add automated tests for the calculation module and user flows.
+- Verify navigation links and add a live demo and screenshots.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This is a software portfolio project for educational purposes. Its estimates are illustrative and are not financial advice.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Author
+
+**Patrick Tavares** — Front-End Developer
+
+[GitHub](https://github.com/Tavares-Patrick) · [LinkedIn](https://www.linkedin.com/in/patrick-tavares-62046a160/) · [Portfolio / TwoT](https://twot.com.br/)
